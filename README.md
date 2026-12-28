@@ -267,6 +267,17 @@ docker pull ghcr.io/abdulmuttalib3656/satquery-ai-platform:latest
 docker run -p 8000:8000 ghcr.io/abdulmuttalib3656/satquery-ai-platform:latest
 ```
 
+### Free Hosting (No Credit Card Required)
+
+**Recommended: Render Free Web Service** (uses the included [`render.yaml`](render.yaml) and `Dockerfile` with dynamic `$PORT` binding and automatic disk pruning via `SATQUERY_MAX_JOBS=25`):
+
+1. Sign up at [render.com](https://render.com) with GitHub (no card required for free tier).
+2. Click **New → Blueprint** (or **New → Web Service**), grant access to `AbdulMuttalib3656/satquery-ai-platform`.
+3. Render detects `render.yaml` automatically (`plan: free`, `runtime: docker`, health check `/api/v1/health/live`).
+4. Click **Deploy** — you get a live HTTPS URL (`https://satquery-ai.onrender.com`).
+
+*Free-tier note:* Render Free gives 512 MB RAM and 750 hrs/month; idle services sleep after 15 minutes and wake in ~50–60 s on the next request.
+
 ### Run Tests & Benchmarks
 
 ```bash

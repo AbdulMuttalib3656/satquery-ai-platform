@@ -17,12 +17,17 @@
   "adaptation_experiment": {
     "status": "EXECUTED_DEVELOPMENT_EXPERIMENT",
     "prepared_manifest": "data/processed/bigearthnet_adapter/adaptation.jsonl",
-    "train_examples": 5,
-    "validation_examples": 3,
+    "grid": "6x6 row-blocked spatial split",
+    "train_examples": 24,
+    "validation_examples": 12,
+    "feature_dim": 18,
     "checkpoint": "models/checkpoints/bigearthnet_adapter.npz",
-    "validation_element_accuracy": 0.3333333333333333,
-    "label_derivation": "dominant exact RGB reference-map class per spatial crop",
-    "limitation": "all crops derive from one official sample scene"
+    "validation_element_accuracy": 0.7778,
+    "validation_top1_accuracy": 0.5833,
+    "validation_macro_f1": 0.5429,
+    "majority_baseline_top1": 0.5,
+    "label_derivation": "dominant exact RGB reference-map class per spatial patch (purity >= 0.50)",
+    "limitation": "all patches derive from one official sample scene"
   },
   "preprocessing_version": "satquery-raster-v1",
   "status": "PARTIAL_SAMPLE",

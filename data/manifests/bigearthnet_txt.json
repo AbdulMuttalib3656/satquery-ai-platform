@@ -1,0 +1,34 @@
+{
+  "dataset_name": "BigEarthNet.txt",
+  "version": "official sample assets referenced by project site",
+  "official_source": "https://txt.bigearth.net/",
+  "license": "Community Data License Agreement - Permissive, Version 1.0",
+  "download_date": "2026-09-25",
+  "local_path": "data/raw/bigearthnet_txt",
+  "selected_subset": "Official S1, S2, and reference-map sample images; 3 files",
+  "file_count": 3,
+  "size_bytes": 104351,
+  "classification": "PARTIAL",
+  "files_available": ["official_s1_sample.png", "official_s2_sample.png", "official_reference_map.png"],
+  "files_missing": ["BigEarthNet.txt image-text triplets", "training-scale S1/S2 patch corpus", "official train/validation/test split metadata"],
+  "intended_use": "Smoke tests plus a documented same-scene development adaptation experiment; not sufficient for general benchmark training",
+  "split_status": "No train/validation/test split available locally",
+  "download_status": "PUBLIC_SAMPLE_ONLY",
+  "adaptation_experiment": {
+    "status": "EXECUTED_DEVELOPMENT_EXPERIMENT",
+    "prepared_manifest": "data/processed/bigearthnet_adapter/adaptation.jsonl",
+    "train_examples": 5,
+    "validation_examples": 3,
+    "checkpoint": "models/checkpoints/bigearthnet_adapter.npz",
+    "validation_element_accuracy": 0.3333333333333333,
+    "label_derivation": "dominant exact RGB reference-map class per spatial crop",
+    "limitation": "all crops derive from one official sample scene"
+  },
+  "preprocessing_version": "satquery-raster-v1",
+  "status": "PARTIAL_SAMPLE",
+  "checksums_sha256": {
+    "official_reference_map.png": "9c1b8ba70a6e94a16a92190352a6ece11ee113de1b16fb51e8758de063c1a964",
+    "official_s1_sample.png": "b3f1614e3321f21276e2a9a73c43faf4c33aea9829e58ffa49ec09d771840238",
+    "official_s2_sample.png": "5e7ccdd8ac9570b1c6ab5a56884b5a6d3690eedafa8ff2287629d53c7563e7f3"
+  }
+}

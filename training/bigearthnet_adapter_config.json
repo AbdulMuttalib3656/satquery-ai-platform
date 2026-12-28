@@ -1,0 +1,15 @@
+{
+  "model_name": "bigearthnet_spectral_adapter",
+  "model_type": "lightweight_multilabel_visual_adapter",
+  "adaptation_dataset": "BigEarthNet.txt",
+  "input_manifest_format": "JSONL with image, labels, and split fields",
+  "checkpoint": "models/checkpoints/bigearthnet_adapter.npz",
+  "metrics": "data/processed/bigearthnet_adapter_metrics.json",
+  "command": "python training/adapt_bigearthnet.py --manifest <BigEarthNet-label-manifest.jsonl>",
+  "status": "EXECUTED_DEVELOPMENT_EXPERIMENT",
+  "train_examples": 5,
+  "validation_examples": 3,
+  "validation_element_accuracy": 0.3333333333333333,
+  "label_derivation": "Dominant exact RGB class from the official reference map for spatial crops",
+  "note": "This is a same-scene development adaptation experiment, not a benchmark result or semantic land-cover classification claim."
+}

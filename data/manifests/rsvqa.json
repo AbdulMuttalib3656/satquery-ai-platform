@@ -1,0 +1,29 @@
+{
+  "dataset_name": "RSVQA",
+  "version": "official reduced web subset",
+  "official_source": "https://rsvqa.sylvainlobry.com/",
+  "license": "Official page describes the dataset as openly available; cite the RSVQA TGRS work.",
+  "download_date": "2026-09-25",
+  "local_path": "data/raw/rsvqa",
+  "selected_subset": "Reduced USGS and S2 metadata plus one official USGS image; full corpus is approximately 14.5 GB",
+  "file_count": 7,
+  "size_bytes": 3634773,
+  "classification": "PARTIAL",
+  "files_available": ["USGS_split_train_images_reduced.js", "USGS_split_train_questions_reduced.js", "USGS_split_train_answers_reduced.js", "imagesS2_reduced.js", "questionsS2_reduced.js", "answersS2_reduced.js", "dataUSGS_reduced/0.png"],
+  "files_missing": ["Full RSVQA-LR/RSVQA-HR image archives", "complete official evaluation image sets", "complete benchmark split payloads"],
+  "intended_use": "Reduced development metadata and one-image raster smoke tests; not benchmark-complete evaluation",
+  "split_status": "Reduced training-style metadata only; no complete validation/test images locally",
+  "download_status": "PARTIAL_DEVELOPMENT_SUBSET",
+  "preprocessing_version": "satquery-raster-v1",
+  "status": "PARTIAL_DEVELOPMENT_SUBSET",
+  "access_note": "Official download page links larger Zenodo archives; only reduced public assets were acquired locally.",
+  "checksums_sha256": {
+    "USGS_split_train_images_reduced.js": "e2920169e20e0f4708ed05ff408b648a71383b7ab0cebc8fbc23de9beba74652",
+    "USGS_split_train_questions_reduced.js": "624f85a358f918d111378b580c85f9e2f46f013bfbda50835007232ff65ac64",
+    "USGS_split_train_answers_reduced.js": "734cffc6a042ef12b25c74bd02d4efd9740087c6ab4a543336d0ac82e4c42e1",
+    "imagesS2_reduced.js": "ee86ec3714a7b2c938693b2de2cb507c7d2922bb8036134a016bcfe6165a922c",
+    "questionsS2_reduced.js": "52cd874dd87be8865269cc3dde85ac9f7e0482ec0d84bd6428dba5a90c48",
+    "answersS2_reduced.js": "09a0b983c198da19dfd4c557fae88ded68fd5f4e7fdc3588fd26bde747ff642b",
+    "dataUSGS_reduced/0.png": "4dbfe984c38401e9ab33e4e10f2eb9d3ab676b23b3189bb32b9dfecc8dbaee79"
+  }
+}

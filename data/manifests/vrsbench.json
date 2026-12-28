@@ -1,0 +1,28 @@
+{
+  "dataset_name": "VRSBench",
+  "version": "official evaluation annotations from Hugging Face main",
+  "official_source": "https://github.com/lx709/VRSBench and https://huggingface.co/datasets/xiang709/VRSBench",
+  "license": "Text annotations CC-BY-4.0; some source images are DOTA academic-use only",
+  "download_date": "2026-09-25",
+  "local_path": "data/raw/vrsbench",
+  "selected_subset": "Official caption, referring-expression, and VQA evaluation JSON plus repository documentation/sample",
+  "file_count": 6,
+  "size_bytes": 25840647,
+  "classification": "PARTIAL",
+  "files_available": ["VRSBench_EVAL_Cap.json", "VRSBench_EVAL_referring.json", "VRSBench_EVAL_vqa.json", "README.md", "rs_instruction.txt", "fig_example.png"],
+  "files_missing": ["Referenced VRSBench image archives", "complete locally runnable captioning/grounding/VQA image set"],
+  "intended_use": "Annotation-schema inspection and evaluation-interface preparation; not executable image evaluation locally",
+  "split_status": "Evaluation annotations present; source images unavailable locally",
+  "download_status": "ANNOTATIONS_ONLY_WITH_SAMPLE",
+  "preprocessing_version": "satquery-raster-v1",
+  "status": "PARTIAL_ANNOTATIONS",
+  "access_note": "Large image archives were intentionally not downloaded; source-image licensing varies.",
+  "checksums_sha256": {
+    "VRSBench_EVAL_Cap.json": "d45fea7288bd7b243c968add4f9d1d2fae473826a4dccb32df0663e209826be2",
+    "VRSBench_EVAL_referring.json": "fd63f7c6b77a158f4cc933aa1ead88fa63aa23ebcf30f2ec9be111f3567ff1b44",
+    "VRSBench_EVAL_vqa.json": "4a797f5fc456331a55938b689350228bb7aa200b7e9a3972a6604b14dcfc175c",
+    "README.md": "cf425d83d9ab76bb658a2ab9833a99b279304977344824ba4184a6db84e128cc",
+    "rs_instruction.txt": "bf3acef0e53932664a2e923af8995c1b8dd27c4b2bc7e01d025a700d9450ef1c",
+    "fig_example.png": "62fb9a5e32049ebbd9cba7cee59d31e185399917a581a3172abee78c34f8b086"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "dataset_name": "CDVQA",
+  "version": "official GitHub main JSON splits",
+  "official_source": "https://github.com/YZHJessica/CDVQA",
+  "license": "Apache-2.0",
+  "download_date": "2026-09-25",
+  "local_path": "data/raw/cdvqa",
+  "selected_subset": "Train, validation, test, and test2 question/answer/image metadata JSON plus license and README",
+  "file_count": 14,
+  "size_bytes": 54996476,
+  "classification": "ANNOTATIONS_ONLY",
+  "files_available": ["Train_questions.json", "Train_answers.json", "Train_images.json", "Val_questions.json", "Val_answers.json", "Val_images.json", "Test_questions.json", "Test_answers.json", "Test_images.json", "Test2_questions.json", "Test2_answers.json", "Test2_images.json", "README.md", "LICENSE"],
+  "files_missing": ["All referenced CDVQA image rasters", "locally runnable train/validation/test image payloads"],
+  "intended_use": "Question/answer schema inspection and evaluation-interface preparation; no local image evaluation claimed",
+  "split_status": "Train, validation, test, and test2 annotation metadata present; zero local raster files",
+  "download_status": "ANNOTATIONS_ONLY",
+  "preprocessing_version": "satquery-raster-v1",
+  "status": "ANNOTATIONS_ONLY",
+  "access_note": "The repository contains annotation metadata; image assets are referenced by the dataset and were not mirrored here.",
+  "checksums_sha256": {
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "README.md": "a50d10fccf3f301fada89a959db39dea347dd683df217b6cbac6c0734c90e245",
+    "Train_questions.json": "21a1ee7cb0de8e6873736461e83447c9afc7075c8f0788724d799df906679958",
+    "Train_answers.json": "8858fd1c281459f9a4d8422da58a7d958513e0037bf5f6b3dc2838e347f1e610",
+    "Train_images.json": "b75ac75022abb1ff9ddbbf239d629351f18d94ce11ce3119c6a17089c82f9a9c"
+  }
+}

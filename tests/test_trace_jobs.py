@@ -28,3 +28,22 @@ def test_job_store_tracks_status_and_result():
     stored = store.get("job_0001")
     assert stored.status == "completed"
     assert stored.result["task"] == "change_vqa"
+
+
+def test_job_store_prunes_oldest_job_directory(tmp_path):
+    store = JobStore(max_jobs=2)
+    j1_dir = tmp_path / "job_1"
+    (j1_dir / "artifacts").mkdir(parents=True)
+    (j1_dir / "artifacts" / "overlay.png").write_bytes(b"png")
+    j2_dir = tmp_path / "job_2"
+    (j2_dir / "artifacts").mkdir(parents=True)
+    j3_dir = tmp_path / "job_3"
+    (j3_dir / "artifacts").mkdir(parents=True)
+
+    store.create_job("job_1", artifact_dir=j1_dir / "artifacts")
+    store.create_job("job_2", artifact_dir=j2_dir / "artifacts")
+    store.create_job("job_3", artifact_dir=j3_dir / "artifacts")
+
+    assert not j1_dir.exists()
+    assert j2_dir.exists() and j3_dir.exists()
+    assert len(store.list()) == 2

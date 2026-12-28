@@ -29,6 +29,14 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 FRONTEND_DIR = ROOT_DIR / "frontend"
 JOB_ROOT = Path(os.environ.get("SATQUERY_JOB_ROOT", str(ROOT_DIR / "data" / "generated" / "jobs")))
 BENCHMARK_RESULTS_PATH = ROOT_DIR / "evaluation" / "results" / "benchmarks.json"
+MAX_JOBS = max(5, int(os.environ.get("SATQUERY_MAX_JOBS", "25")))
+_DEFAULT_ORIGINS = [
+    "http://127.0.0.1:8000",
+    "http://localhost:8000",
+    "http://127.0.0.1:8080",
+    "http://localhost:8080",
+]
+_EXTRA_ORIGINS = [o.strip() for o in os.environ.get("SATQUERY_CORS_ORIGINS", "").split(",") if o.strip()]
 
 app = FastAPI(
     title="SATQUERY AI",
@@ -37,16 +45,11 @@ app = FastAPI(
 )
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://127.0.0.1:8000",
-        "http://localhost:8000",
-        "http://127.0.0.1:8080",
-        "http://localhost:8080",
-    ],
+    allow_origins=list(dict.fromkeys(_DEFAULT_ORIGINS + _EXTRA_ORIGINS)),
     allow_methods=["GET", "POST"],
     allow_headers=["*"],
 )
-job_store = JobStore()
+job_store = JobStore(max_jobs=MAX_JOBS)
 
 
 def enrich_metadata(request: AnalysisRequest, raster_metadata: list[dict[str, Any]]) -> list[dict[str, Any]]:

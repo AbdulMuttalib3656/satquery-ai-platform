@@ -3,6 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
+import shutil
 from typing import Any
 from uuid import uuid4
 
@@ -39,7 +40,11 @@ class JobStore:
     ) -> JobRecord:
         if len(self._jobs) >= self._max_jobs:
             oldest_key = next(iter(self._jobs))
-            self._jobs.pop(oldest_key, None)
+            evicted = self._jobs.pop(oldest_key, None)
+            if evicted and evicted.artifact_dir is not None:
+                job_dir = evicted.artifact_dir.parent
+                if job_dir.exists() and job_dir.name == evicted.job_id:
+                    shutil.rmtree(job_dir, ignore_errors=True)
         job = JobRecord(
             job_id=job_id,
             status=status,

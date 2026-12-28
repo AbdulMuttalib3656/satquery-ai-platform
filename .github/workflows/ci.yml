@@ -8,21 +8,69 @@ on:
 
 jobs:
   backend-tests:
+    name: Backend Tests
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: pip
-      - run: pip install -r requirements.txt
-      - run: pytest -v
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run pytest suite
+        run: python -m pytest -v
+
+      - name: Verify benchmark results JSON
+        run: python -c "import json; d = json.load(open('evaluation/results/benchmarks.json')); assert d['routing']['total_queries_evaluated'] > 1000; print('Benchmarks JSON OK:', d['routing']['overall_accuracy'])"
 
   frontend-tests:
+    name: Frontend Tests & Syntax Check
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - run: node --test frontend/src/*.test.js
+
+      - name: Syntax-check ES modules
+        run: |
+          for f in frontend/src/*.js; do
+            node --check "$f"
+          done
+
+      - name: Run Node test suite
+        run: node --test frontend/src/*.test.js
+
+  docker-check:
+    name: Docker Build Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Build container image
+        run: docker build -t satquery-ai:ci .
+
+      - name: Smoke-test container health endpoints
+        run: |
+          docker run -d --name satquery-smoke -p 8000:8000 satquery-ai:ci
+          for i in $(seq 1 20); do
+            if curl -sf http://127.0.0.1:8000/api/v1/health/live > /dev/null; then
+              break
+            fi
+            sleep 1
+          done
+          curl -sf http://127.0.0.1:8000/api/v1/health/live
+          curl -sf http://127.0.0.1:8000/api/v1/health/ready > /dev/null
+          curl -sf http://127.0.0.1:8000/api/v1/benchmarks > /dev/null
+          curl -sf http://127.0.0.1:8000/ > /dev/null
+          docker rm -f satquery-smoke

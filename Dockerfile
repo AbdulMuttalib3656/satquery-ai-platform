@@ -2,7 +2,9 @@ FROM python:3.12-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
-    SATQUERY_JOB_ROOT=/tmp/satquery_jobs
+    PORT=8000 \
+    SATQUERY_JOB_ROOT=/tmp/satquery_jobs \
+    SATQUERY_MAX_JOBS=25
 
 WORKDIR /app
 
@@ -15,9 +17,11 @@ COPY models/ ./models/
 COPY evaluation/ ./evaluation/
 COPY training/ ./training/
 
+RUN mkdir -p /tmp/satquery_jobs
+
 EXPOSE 8000
 
-HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
-  CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health/live')" || exit 1
+HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
+  CMD python -c "import os, urllib.request; port = os.environ.get('PORT', '8000'); urllib.request.urlopen(f'http://127.0.0.1:{port}/api/v1/health/live')" || exit 1
 
-CMD ["uvicorn", "backend.main:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["sh", "-c", "uvicorn backend.main:app --host 0.0.0.0 --port ${PORT:-8000}"]

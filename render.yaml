@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: satquery-ai
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/v1/health/live
+    envVars:
+      - key: SATQUERY_JOB_ROOT
+        value: /tmp/satquery_jobs
+      - key: SATQUERY_MAX_JOBS
+        value: "25"

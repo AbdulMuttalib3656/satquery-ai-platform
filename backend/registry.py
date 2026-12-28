@@ -135,8 +135,8 @@ DEFAULT_MODEL_REGISTRY.register(
 )
 
 DEFAULT_TOOL_REGISTRY = ToolRegistry()
-DEFAULT_TOOL_REGISTRY.register(ToolSpec(name="task_router", kind="routing", version="2.0.0", description="Deterministic query + modality task router."))
-DEFAULT_TOOL_REGISTRY.register(ToolSpec(name="real_raster_analyzer", kind="raster_analysis", version="2.0.0", description="GeoTIFF/RGB spectral indices, change detection, hotspot BFS, and optical–SAR fusion."))
-DEFAULT_TOOL_REGISTRY.register(ToolSpec(name="overlay_renderer", kind="visualization", version="2.0.0", description="Generates NDVI, NDWI, land-cover, change heatmap, hotspot bbox, and SAR fusion overlays."))
-DEFAULT_TOOL_REGISTRY.register(ToolSpec(name="capability_guard", kind="safety", version="2.0.0", description="Honest refusal layer for unsupported instance-counting or exact-geolocation queries."))
-DEFAULT_TOOL_REGISTRY.register(ToolSpec(name="evidence_aggregator", kind="evidence", version="2.0.0", description="Normalizes structured evidence, geometry, and trace events."))
+DEFAULT_TOOL_REGISTRY.register(ToolSpec(name="task_router", kind="routing", version="1.0.0", description="Deterministic query + modality task router."))
+DEFAULT_TOOL_REGISTRY.register(ToolSpec(name="real_raster_analyzer", kind="raster_analysis", version="1.0.0", description="GeoTIFF/RGB spectral indices, change detection, hotspot BFS, and optical–SAR fusion."))
+DEFAULT_TOOL_REGISTRY.register(ToolSpec(name="overlay_renderer", kind="visualization", version="1.0.0", description="Generates NDVI, NDWI, land-cover, change heatmap, hotspot bbox, and SAR fusion overlays."))
+DEFAULT_TOOL_REGISTRY.register(ToolSpec(name="capability_guard", kind="safety", version="1.0.0", description="Honest refusal layer for unsupported instance-counting or exact-geolocation queries."))
+DEFAULT_TOOL_REGISTRY.register(ToolSpec(name="evidence_aggregator", kind="evidence", version="1.0.0", description="Normalizes structured evidence, geometry, and trace events."))

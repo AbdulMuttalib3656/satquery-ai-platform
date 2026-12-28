@@ -1,0 +1,181 @@
+{
+  "generated_at": "2026-12-28T04:19:03.027455+00:00",
+  "version": "1.0.0",
+  "disclaimer": "All metrics are measured locally by evaluation/run_benchmarks.py on public open datasets and local hardware. No unmeasured VLM benchmark scores are claimed.",
+  "routing": {
+    "total_queries_evaluated": 51954,
+    "overall_accuracy": 0.953,
+    "macro_accuracy": 0.9573,
+    "suites": [
+      {
+        "dataset": "CDVQA Val",
+        "expected_task": "change_vqa",
+        "samples": 16441,
+        "correct": 16441,
+        "accuracy": 1.0,
+        "avg_latency_us": 5.2
+      },
+      {
+        "dataset": "VRSBench Captioning",
+        "expected_task": "captioning",
+        "samples": 9350,
+        "correct": 9350,
+        "accuracy": 1.0,
+        "avg_latency_us": 5.53
+      },
+      {
+        "dataset": "VRSBench Referring",
+        "expected_task": "grounding",
+        "samples": 16159,
+        "correct": 15359,
+        "accuracy": 0.9505,
+        "avg_latency_us": 18.76
+      },
+      {
+        "dataset": "VRSBench VQA (first 10k)",
+        "expected_task": "vqa",
+        "samples": 10000,
+        "correct": 8359,
+        "accuracy": 0.8359,
+        "avg_latency_us": 30.15
+      },
+      {
+        "dataset": "Optical+SAR Modality Suite",
+        "expected_task": "optical_sar_analysis",
+        "samples": 4,
+        "correct": 4,
+        "accuracy": 1.0,
+        "avg_latency_us": 11.1
+      }
+    ]
+  },
+  "sentinel2_scl_validation": {
+    "available": true,
+    "scene": "S2A_18TWL_20260918_1_L2A (New York City)",
+    "crs": "EPSG:32618",
+    "resolution_m": [
+      10.0,
+      10.0
+    ],
+    "dimensions": [
+      429,
+      560
+    ],
+    "total_pixels": 240240,
+    "clear_sky_pixels": 26896,
+    "scl_water_pixels_clear": 17804,
+    "rule": "NDWI > 0.05 AND NDVI < 0.12",
+    "reference": "ESA Sentinel-2 L2A Scene Classification Layer (SCL class 6 = Water)",
+    "clear_sky_water_metrics": {
+      "tp": 15005,
+      "fp": 50,
+      "fn": 2799,
+      "tn": 9042,
+      "precision": 0.9967,
+      "recall": 0.8428,
+      "f1": 0.9133,
+      "iou": 0.8404,
+      "accuracy": 0.8941
+    },
+    "all_pixels_water_metrics": {
+      "tp": 15005,
+      "fp": 2206,
+      "fn": 2799,
+      "tn": 220230,
+      "precision": 0.8718,
+      "recall": 0.8428,
+      "f1": 0.8571,
+      "iou": 0.7499,
+      "accuracy": 0.9792
+    }
+  },
+  "capability_guard": {
+    "available": true,
+    "dataset": "VRSBench EVAL VQA (quantity vs scene/color/urban-rural)",
+    "refuse_samples": 1000,
+    "allow_samples": 1000,
+    "tp": 970,
+    "fp": 0,
+    "fn": 30,
+    "tn": 1000,
+    "precision": 1.0,
+    "recall": 0.97,
+    "f1": 0.9848,
+    "iou": 0.97,
+    "accuracy": 0.985,
+    "false_refusal_rate": 0.0
+  },
+  "api_latency": {
+    "iterations_per_workflow": 5,
+    "environment": "local CPU (FastAPI TestClient, includes upload validation + raster analysis + PNG overlay encoding)",
+    "workflows": [
+      {
+        "workflow": "Single-Image Sentinel-2 GeoTIFF (4-band + 4 overlays)",
+        "iterations": 5,
+        "mean_ms": 997.3,
+        "p50_ms": 861.5,
+        "p95_ms": 1233.3,
+        "min_ms": 841.0,
+        "max_ms": 1243.4
+      },
+      {
+        "workflow": "Bi-Temporal Landsat 8 Change (hotspots + 2 overlays)",
+        "iterations": 5,
+        "mean_ms": 1314.9,
+        "p50_ms": 1266.6,
+        "p95_ms": 1665.1,
+        "min_ms": 1068.1,
+        "max_ms": 1729.6
+      },
+      {
+        "workflow": "Optical + SAR Fusion (speckle filter + 2 overlays)",
+        "iterations": 5,
+        "mean_ms": 308.7,
+        "p50_ms": 299.4,
+        "p95_ms": 361.3,
+        "min_ms": 274.9,
+        "max_ms": 374.4
+      },
+      {
+        "workflow": "Single-Image Landsat 8 RGB (ExG + 2 overlays)",
+        "iterations": 5,
+        "mean_ms": 1950.8,
+        "p50_ms": 1328.2,
+        "p95_ms": 4076.8,
+        "min_ms": 914.7,
+        "max_ms": 4643.4
+      },
+      {
+        "workflow": "Capability Guard Refusal (counting query)",
+        "iterations": 5,
+        "mean_ms": 68.5,
+        "p50_ms": 54.2,
+        "p95_ms": 107.9,
+        "min_ms": 53.1,
+        "max_ms": 119.4
+      }
+    ]
+  },
+  "spectral_adapter": {
+    "model_name": "bigearthnet_spectral_adapter",
+    "method": "l2_logistic_spectral_spatial_adapter",
+    "dataset": "BigEarthNet official sample (spatial block split)",
+    "feature_dim": 18,
+    "train_examples": 24,
+    "validation_examples": 12,
+    "labels": [
+      "reference_map_class_0_102_0",
+      "reference_map_class_153_204_153",
+      "reference_map_class_255_255_102"
+    ],
+    "validation_top1_accuracy": 0.5833,
+    "validation_element_accuracy": 0.7778,
+    "validation_macro_f1": 0.5429,
+    "majority_baseline_top1": 0.5,
+    "checkpoint": "models/checkpoints/bigearthnet_adapter.npz",
+    "seed": 7,
+    "epochs": 250,
+    "l2_lambda": 0.05,
+    "note": "Single-scene spatially blocked split; development adaptation proof-of-concept, not a multi-scene benchmark."
+  }
+}

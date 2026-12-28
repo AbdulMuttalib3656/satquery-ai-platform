@@ -1,0 +1,42 @@
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+service-account*.json
+secrets/
+private/
+certificates/
+
+# Python environments and caches
+.venv/
+.venv-*/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node / frontend tooling
+node_modules/
+dist/
+build/
+coverage/
+
+# Large downloaded datasets and runtime job uploads
+data/raw/
+data/processed/
+data/annotations/
+data/generated/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+.cache/
+
+# Keep public demo assets, lightweight adapter checkpoint, and benchmark summary
+!frontend/demo-assets/
+!models/checkpoints/
+!evaluation/results/

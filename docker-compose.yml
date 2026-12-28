@@ -1,0 +1,8 @@
+services:
+  satquery:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - SATQUERY_JOB_ROOT=/tmp/satquery_jobs
+    restart: unless-stopped

@@ -1,0 +1,12 @@
+.env
+.git
+data/raw
+data/processed
+data/annotations
+models/checkpoints
+secrets
+private
+.cache
+node_modules
+__pycache__
+.pytest_cache
